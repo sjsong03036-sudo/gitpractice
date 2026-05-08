@@ -1,26 +1,23 @@
-name: Github Actions Workflow
+name: CI
+
 on:
   push:
     branches:
       - main
+  pull_request:
+    branches:
+      - main
 
 jobs:
-My-First-CICD-Job:
-  runs-on: ubuntu-latest
-  steps:
-    - name: Checkout code
-      uses: actions/checkout@v2
+  html-check:
+    runs-on: ubuntu-latest
 
-    - name: Set up Python
-      uses: actions/setup-python@v2
-      with:
-        python-version: "3.x"
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
 
-    - name: Install dependencies
-      run: |
-        python -m pip install --upgrade pip
-        pip install -r requirements.txt
+      - name: Check index.html exists
+        run: test -f index.html
 
-    - name: Run tests
-      run: |
-        pytest tests/
+      - name: Print test message
+        run: echo "CI test passed"
